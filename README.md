@@ -1,6 +1,6 @@
 # exvul-solana-skill
 
-> Prompt-native Solana security audit skill for [Claude Code](https://docs.anthropic.com/en/docs/claude-code).
+> Prompt-native Solana security audit skill for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Cursor IDE](https://cursor.com/).
 > One command in, one report out.
 
 ```text
@@ -32,7 +32,7 @@
 
 ## What Is This?
 
-**exvul-solana-skill** is a prompt-only [Claude Code skill](https://docs.anthropic.com/en/docs/claude-code/skills) that performs autonomous end-to-end security audits on Solana smart-contract repositories. No scripts, no external tools — just prompt orchestration driving a seven-stage audit pipeline.
+**exvul-solana-skill** is a prompt-only skill for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) and [Cursor](https://cursor.com) that performs autonomous end-to-end security audits on Solana smart-contract repositories. No scripts, no external tools — just prompt orchestration driving a seven-stage audit pipeline.
 
 ### Key Features
 
@@ -45,6 +45,7 @@
 ## Prerequisites
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) CLI installed and authenticated.
+- or [Cursor IDE](https://cursor.sh)
 
 ## Installation
 
@@ -54,6 +55,13 @@ Clone this repo into your Claude Code skills directory:
 git clone https://github.com/exvulsec/exvul-solana-skill.git ~/.claude/skills/exvul_solana_auditor
 ```
 
+For Cursor IDE, clone the repo into the Cursor skills directory:
+
+```bash
+mkdir -p ~/.cursor/skills
+git clone https://github.com/exvulsec/exvul-solana-skill.git ~/.cursor/skills/exvul_solana_auditor
+```
+
 ## Usage
 
 Navigate to the Solana repository you want to audit and invoke the skill:
@@ -61,6 +69,12 @@ Navigate to the Solana repository you want to audit and invoke the skill:
 ```bash
 cd <target-repo>
 claude
+/exvul_solana_auditor
+```
+
+When using Cursor, open the repository in Cursor and invoke the skill from the agent chat:
+
+```
 /exvul_solana_auditor
 ```
 
